@@ -76,3 +76,20 @@ jobs:
             --title "${FULL_TAG}" \
             --notes-file release-notes.md \
             --target main
+
+      # Claude Code resolves a version range on a plugin against the tags named
+      # <plugin>--v<version>, so each release carries one beside its vX.Y.Z tag.
+      # It runs last and on its own: a release is never held back by this tag,
+      # and a release whose vX.Y.Z tag already exists still gets it.
+      - name: Create plugin tag
+        if: steps.check.outputs.should_skip == 'true'
+        env:
+          RELEASE_VERSION: ${{ steps.check.outputs.release_version }}
+        run: |
+          PLUGIN_TAG="prose-style--v${RELEASE_VERSION}"
+          if git rev-parse -q --verify "refs/tags/${PLUGIN_TAG}" >/dev/null; then
+            echo "::notice::Tag ${PLUGIN_TAG} already exists, skipping"
+            exit 0
+          fi
+          git tag -a "${PLUGIN_TAG}" -m "Plugin release ${PLUGIN_TAG}"
+          git push origin "${PLUGIN_TAG}"

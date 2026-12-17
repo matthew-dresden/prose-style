@@ -83,7 +83,10 @@ version release with an updated changelog and version files.
    request that bumps `pyproject.toml` and the `SKILL.md` frontmatter and
    prepends the changelog entry.
 4. The release pull request merges on green CI. The merge creates the
-   `vX.Y.Z` tag and the GitHub Release with the changelog entry as notes.
+   `vX.Y.Z` tag and the GitHub Release with the changelog entry as notes,
+   then the `prose-style--vX.Y.Z` tag on the same commit. Claude Code
+   resolves a version range on this plugin against the second form, so a
+   consumer that declares a range receives each new minor and patch release.
 
 Version files (`pyproject.toml`, `SKILL.md`) are owned by the pipeline.
 Manual edits to version lines are rejected in CI by the version
