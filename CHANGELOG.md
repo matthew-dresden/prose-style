@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.2] - 2026-12-17
+
+### Maintenance
+
+- tag each release as prose-style--vX.Y.Z for plugin version ranges (#8)
+
 ## [0.2.1] - 2026-10-12
 
 ### Fixed
